@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#3c5230">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>TasTea Brew & Tasting Companion</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            matcha: {
+              50: '#f4f7f2',
+              100: '#e5ede0',
+              200: '#cedec4',
+              500: '#759a60',
+              600: '#5c7f49',
+              700: '#4a673b',
+              800: '#3c5230',
+              900: '#273620',
+            },
+            ambertea: {
+              50: '#fffbf5',
+              100: '#fef3c7',
+              400: '#f59e0b',
+              600: '#d97706',
+              800: '#92400e',
+              900: '#451a03',
+            },
+            cream: '#fdfbf7'
+          },
+          fontFamily: {
+            script: ['"Alex Brush"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Safe area utilities for mobile web app feel */
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body {
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    .app-shell {
+      background-color: #fdfbf7;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(5.25rem + var(--safe-bottom));
+    }
+
+    .bottom-nav {
+      padding-bottom: calc(0.5rem + var(--safe-bottom));
+    }
+
+    /* Hide scrollbar for horizontal pill bar while preserving smooth scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom tactile range sliders for mobile fingers */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+      height: 28px;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: #5c7f49;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      margin-top: -8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+
+    /* Subtle festive snow dot backdrop */
+    .snow-bg {
+      background-image:
+        radial-gradient(2px 2px at 24px 32px, rgba(117, 154, 96, 0.14), transparent),
+        radial-gradient(3px 3px at 96px 110px, rgba(217, 119, 6, 0.10), transparent),
+        radial-gradient(2px 2px at 160px 64px, rgba(117, 154, 96, 0.12), transparent);
+      background-size: 200px 200px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 font-sans min-h-full antialiased selection:bg-matcha-200 selection:text-matcha-900">
+
+  <!-- Mobile App Centered Frame -->
+  <div class="app-shell snow-bg max-w-lg mx-auto min-h-screen flex flex-col shadow-xl border-x border-slate-200/70 relative">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-matcha-100 px-4 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Clean Hands-Holding-Teacup Icon Badge -->
+          <a href="https://www.tastea.store" target="_blank" rel="noopener" aria-label="TasTea Official Store" class="w-12 h-12 rounded-2xl bg-white border border-matcha-200/90 shadow-sm flex items-center justify-center p-1 shrink-0 overflow-hidden active:scale-95 transition-transform">
+            <svg viewBox="0 0 120 100" class="w-full h-full" role="img" aria-label="Hands holding teacup">
+              <!-- Teacup -->
+              <path d="M 52,20 C 52,40 65,47 78,47 C 91,47 104,40 104,20 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round" />
+              <!-- Tea Surface & Rim -->
+              <ellipse cx="78" cy="20" rx="26" ry="4.5" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
+              <ellipse cx="78" cy="20.5" rx="21" ry="2.6" fill="#4a673b" />
+              <!-- Teacup Handle -->
+              <path d="M 103,24 C 115,24 115,38 101,39" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Cup Crosshatch Shading -->
+              <g stroke="#64748b" stroke-width="1" stroke-linecap="round">
+                <path d="M 59,26 L 61,40 M 66,27 L 67,43 M 73,28 L 73,44 M 80,28 L 80,44 M 87,27 L 86,43 M 94,26 L 92,40" />
+                <path d="M 56,31 L 99,31 M 58,36 L 97,36" stroke-opacity="0.65" />
+              </g>
+              <!-- Background Hand & Cuff -->
+              <path d="M 6,46 L 19,43 L 22,74 L 8,79 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.1" stroke-linejoin="round" />
+              <path d="M 19,47 C 37,45 49,38 59,37 C 66,37 73,44 83,46 C 93,47 103,41 109,38 C 111,41 106,48 96,52 C 83,57 65,56 51,60 C 38,63 27,70 21,73 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <!-- Foreground Hand Cradling Cup & Cuff -->
+              <path d="M 4,63 L 18,58 L 24,90 L 9,96 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M 19,63 C 36,57 52,51 69,50 C 83,49 98,47 108,42 C 110,45 104,52 92,56 C 76,61 57,62 43,69 C 33,74 26,82 22,86 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.1" stroke-linejoin="round" />
+              <!-- Subtle Finger & Wrist Shading -->
+              <path d="M 79,50 C 85,50 90,48 93,46" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M 24,66 L 34,63 M 26,71 L 38,67 M 28,76 L 36,73" stroke="#94a3b8" stroke-width="1.1" stroke-linecap="round" />
+            </svg>
+          </a>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-serif font-bold text-lg text-matcha-900 leading-none">TasTea</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-ambertea-100 text-ambertea-800 border border-ambertea-400/30">
+                <i class="fa-solid fa-snowflake text-[9px] mr-0.5"></i>12 Days
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-600 font-semibold leading-tight mt-0.5 truncate">Brew Timer & Tasting Journal</p>
+            <p class="font-serif italic text-[11px] text-matcha-700 leading-tight mt-0.5 truncate">You're worth a great cup of tea</p>
+          </div>
+        </div>
+
+        <!-- Quick Header Status / Chime Toggle -->
+        <button id="sound-toggle" type="button" onclick="toggleSound()" class="min-h-[38px] px-3 rounded-xl bg-matcha-50 border border-matcha-200 text-matcha-800 text-xs font-semibold flex items-center gap-1.5 shrink-0 active:scale-95 transition-transform">
+          <i id="sound-icon" class="fa-solid fa-volume-high text-matcha-600"></i>
+          <span id="sound-label">Chime On</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Persistent Tea Selector & 12 Days Quick Pills -->
+    <section class="px-4 pt-3 pb-2 bg-white border-b border-slate-200/70">
+      <!-- Grouped Select Dropdown -->
+      <label for="tea-select" class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+        Select Tea Blend
+      </label>
+      <div class="relative">
+        <select id="tea-select" onchange="onTeaSelectionChange()" class="w-full min-h-[44px] bg-slate-50 border border-slate-300 text-slate-800 text-sm font-semibold rounded-xl pl-3.5 pr-9 py-2 appearance-none focus:outline-none focus:ring-2 focus:ring-matcha-500 focus:border-transparent transition-all">
+          <!-- Populated by JS with Optgroups -->
+        </select>
+        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+          <i class="fa-solid fa-chevron-down text-xs"></i>
+        </div>
+      </div>
+
+      <!-- Horizontal One-Thumb Day Pills (12 Days of Christmas) -->
+      <div class="mt-2.5">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] font-bold text-matcha-700 uppercase tracking-wider flex items-center gap-1">
+            <i class="fa-solid fa-gift text-ambertea-600"></i> 12 Days Quick Pick
+          </span>
+          <span id="day-pill-indicator" class="text-[10px] font-semibold text-slate-400">Day 1 Selected</span>
+        </div>
+        <div id="day-pills-container" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SCROLLABLE CONTENT -->
+    <main class="flex-1 px-4 py-4 space-y-4">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: TIMER & BREW                                      -->
+      <!-- ========================================================= -->
+      <div id="view-brew" class="space-y-4">
+
+        <!-- Timer Card -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col items-center text-center">
+          <!-- Active Tea Pill -->
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-matcha-50 border border-matcha-200 text-matcha-800 text-xs font-bold max-w-full">
+            <i id="active-tea-icon" class="fa-solid fa-gift text-ambertea-600 shrink-0"></i>
+            <span id="active-tea-name" class="truncate">Day 1: Magical Christmas</span>
+          </div>
+
+          <!-- Circular SVG Progress Timer -->
+          <div class="relative w-56 h-56 my-4 flex items-center justify-center">
+            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="6" class="text-slate-100" fill="transparent"></circle>
+              <circle id="timer-progress" cx="50" cy="50" r="44" stroke="currentColor" stroke-width="6"
+                class="text-matcha-500 transition-all duration-300 ease-linear"
+                stroke-dasharray="276.46" stroke-dashoffset="0" stroke-linecap="round" fill="transparent"></circle>
+            </svg>
+
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timer-display" class="font-serif text-5xl font-bold tracking-tight text-slate-900">04:30</span>
+              <span id="timer-status-text" class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mt-1.5">Ready to steep</span>
+            </div>
+          </div>
+
+          <!-- Primary Start / Reset Buttons -->
+          <div class="w-full flex items-center gap-2.5">
+            <button id="btn-start-pause" type="button" onclick="toggleTimer()" class="flex-1 min-h-[48px] px-5 rounded-xl bg-matcha-600 hover:bg-matcha-700 active:scale-[0.98] text-white font-bold text-sm shadow-md shadow-matcha-600/20 transition-all flex items-center justify-center gap-2">
+              <i id="btn-start-icon" class="fa-solid fa-play"></i>
+              <span id="btn-start-label">Start Steep Timer</span>
+            </button>
+            <button type="button" onclick="resetTimer()" aria-label="Reset Timer" class="min-h-[48px] w-12 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-semibold transition-all flex items-center justify-center">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+
+          <!-- Fine-Tune Seconds Bar -->
+          <div class="w-full grid grid-cols-4 gap-2 mt-3">
+            <button type="button" onclick="adjustTime(-30)" class="min-h-[38px] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-xs font-bold text-slate-600">-30s</button>
+            <button type="button" onclick="adjustTime(-10)" class="min-h-[38px] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-xs font-bold text-slate-600">-10s</button>
+            <button type="button" onclick="adjustTime(10)" class="min-h-[38px] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-xs font-bold text-slate-600">+10s</button>
+            <button type="button" onclick="adjustTime(30)" class="min-h-[38px] rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-xs font-bold text-slate-600">+30s</button>
+          </div>
+        </div>
+
+        <!-- Recommended Brew Specs Grid -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <h2 class="font-serif text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-matcha-600"></i> Brewing Guide
+          </h2>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-ambertea-50 border border-ambertea-100">
+              <div class="text-[10px] font-bold text-ambertea-800 uppercase tracking-wider">Water Temp</div>
+              <div id="recipe-temp" class="text-sm font-bold text-slate-900 mt-0.5">205°F (96°C)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-matcha-50 border border-matcha-100">
+              <div class="text-[10px] font-bold text-matcha-800 uppercase tracking-wider">Steep Time</div>
+              <div id="recipe-time" class="text-sm font-bold text-slate-900 mt-0.5">4 - 5 mins</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Leaf Ratio</div>
+              <div id="recipe-ratio" class="text-xs font-bold text-slate-800 mt-0.5">1 tsp / 8 oz water</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Caffeine</div>
+              <div id="recipe-caffeine" class="text-xs font-bold text-slate-800 mt-0.5">Low 2/5</div>
+            </div>
+          </div>
+
+          <div class="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-0.5">Brewing Tip</span>
+            <p id="recipe-tip" class="text-xs text-slate-600 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Rich Tea Story, Origin, Ingredients & Fun Fact Card (Collapsible on Mobile) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <button type="button" onclick="toggleTeaDetails()" class="w-full p-4 flex items-center justify-between text-left active:bg-slate-50 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-ambertea-100 text-ambertea-800 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-sparkles text-xs"></i>
+              </span>
+              <div>
+                <h3 class="font-serif text-sm font-bold text-slate-900">About This Blend & Fun Fact</h3>
+                <p class="text-[11px] text-slate-500">Origin, ingredients & tea lore while you steep</p>
+              </div>
+            </div>
+            <i id="tea-details-chevron" class="fa-solid fa-chevron-up text-slate-400 text-xs transition-transform duration-200"></i>
+          </button>
+
+          <div id="tea-details-body" class="px-4 pb-4 space-y-3 border-t border-slate-100 pt-3">
+            <!-- Image & Category Banner -->
+            <div id="tea-image-wrap" class="relative h-36 w-full rounded-xl overflow-hidden bg-matcha-50 border border-matcha-100">
+              <img id="tea-image" src="" alt="Tea Blend" class="w-full h-full object-cover" onerror="this.src=FALLBACK_IMG">
+              <span id="tea-category-badge" class="absolute bottom-2 left-2 bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                Spiced Black & Herbal Blend
+              </span>
+            </div>
+
+            <!-- Description -->
+            <p id="tea-description" class="text-xs text-slate-600 leading-relaxed"></p>
+
+            <!-- Origin & Ingredients -->
+            <div class="p-3 rounded-xl bg-matcha-50/80 border border-matcha-100 space-y-1.5 text-xs text-slate-700">
+              <div><strong class="text-matcha-900">Origin:</strong> <span id="tea-origin"></span></div>
+              <div><strong class="text-matcha-900">Ingredients:</strong> <span id="tea-ingredients"></span></div>
+            </div>
+
+            <!-- Fun Fact -->
+            <div id="tea-funfact-box" class="p-3 rounded-xl bg-ambertea-50 border border-ambertea-400/25 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-ambertea-800"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Fun Fact:</strong>
+              <span id="tea-funfact"></span>
+            </div>
+
+            <!-- Store Link -->
+            <a id="tea-store-link" href="https://www.tastea.store" target="_blank" rel="noopener" class="w-full min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+              <span>View Blend on TasTea.store</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- CTA Card to Jump to Tasting Form -->
+        <div class="bg-gradient-to-br from-matcha-800 to-matcha-900 rounded-2xl p-4 text-white shadow-md">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h4 class="font-serif text-base font-bold">Ready to Rate Your Cup?</h4>
+              <p class="text-matcha-100 text-xs mt-0.5">Log aroma, liquor color, and flavor notes.</p>
+            </div>
+            <button type="button" onclick="switchTab('notes')" class="shrink-0 min-h-[44px] px-4 rounded-xl bg-ambertea-600 hover:bg-ambertea-400 text-white text-xs font-bold shadow-sm active:scale-95 transition-all flex items-center gap-1.5">
+              <i class="fa-solid fa-pen-fancy"></i> Rate Cup
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: TASTING NOTES FORM                                -->
+      <!-- ========================================================= -->
+      <div id="view-notes" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-slate-900">Tasting Evaluation</h2>
+              <p class="text-xs text-slate-500">Record sensory notes for your cup</p>
+            </div>
+            <button type="button" onclick="resetTastingForm()" class="min-h-[36px] px-3 rounded-lg bg-slate-100 text-xs font-semibold text-slate-600 active:scale-95">
+              Reset
+            </button>
+          </div>
+
+          <form id="tasting-form" onsubmit="event.preventDefault(); saveNoteLocally();" class="space-y-4">
+
+            <!-- Basic Tea Info -->
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Tea Blend Name</label>
+                <input type="text" id="note-tea-name" required class="w-full min-h-[42px] bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm text-slate-900 font-semibold focus:ring-2 focus:ring-matcha-500 focus:outline-none">
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Category</label>
+                  <input type="text" id="note-tea-category" class="w-full min-h-[42px] bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-matcha-500 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Steep Used</label>
+                  <input type="text" id="note-steep-time" class="w-full min-h-[42px] bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-matcha-500 focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- Liquor Color -->
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Liquor Color</label>
+              <div class="flex items-center justify-between gap-2 mb-2.5" id="color-swatches">
+                <!-- Swatches populated by JS -->
+              </div>
+              <input type="text" id="note-color-desc" placeholder="e.g., Rich ruby red, golden honey, crystal clear..." class="w-full min-h-[40px] bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-matcha-500 focus:outline-none">
+            </div>
+
+            <!-- Aroma Tags & Description -->
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">Aroma Notes (Tap to select)</label>
+              <div class="flex flex-wrap gap-1.5 mb-2.5" id="aroma-tags">
+                <!-- Tags populated by JS -->
+              </div>
+              <input type="text" id="note-smell-desc" placeholder="Describe dry leaf & brewed aroma..." class="w-full min-h-[40px] bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-matcha-500 focus:outline-none">
+            </div>
+
+            <!-- Taste Profile Sliders -->
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-3">
+              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider">Taste & Mouthfeel</label>
+
+              <div class="space-y-2.5">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-600">
+                    <span>Sweetness</span>
+                    <span id="val-sweetness" class="text-matcha-800 font-bold">3/5</span>
+                  </div>
+                  <input type="range" id="slider-sweetness" min="1" max="5" value="3" oninput="document.getElementById('val-sweetness').innerText = this.value + '/5'" class="w-full">
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-600">
+                    <span>Astringency / Tannins</span>
+                    <span id="val-astringency" class="text-matcha-800 font-bold">2/5</span>
+                  </div>
+                  <input type="range" id="slider-astringency" min="1" max="5" value="2" oninput="document.getElementById('val-astringency').innerText = this.value + '/5'" class="w-full">
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-600">
+                    <span>Body / Thickness</span>
+                    <span id="val-body" class="text-matcha-800 font-bold">4/5</span>
+                  </div>
+                  <input type="range" id="slider-body" min="1" max="5" value="4" oninput="document.getElementById('val-body').innerText = this.value + '/5'" class="w-full">
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-600">
+                    <span>Aftertaste Finish</span>
+                    <span id="val-finish" class="text-matcha-800 font-bold">4/5</span>
+                  </div>
+                  <input type="range" id="slider-finish" min="1" max="5" value="4" oninput="document.getElementById('val-finish').innerText = this.value + '/5'" class="w-full">
+                </div>
+              </div>
+
+              <textarea id="note-taste-desc" rows="3" placeholder="Flavor nuances, milk/honey pairing ideas, cozy impressions..." class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-matcha-500 focus:outline-none"></textarea>
+            </div>
+
+            <!-- Overall Star Rating & Repurchase -->
+            <div class="p-3.5 rounded-xl bg-ambertea-50 border border-ambertea-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-bold text-ambertea-900 uppercase tracking-wider">Overall Rating</label>
+                <div class="flex items-center gap-1.5 text-2xl text-slate-300" id="star-rating">
+                  <i class="fa-solid fa-star cursor-pointer p-0.5" onclick="setRating(1)"></i>
+                  <i class="fa-solid fa-star cursor-pointer p-0.5" onclick="setRating(2)"></i>
+                  <i class="fa-solid fa-star cursor-pointer p-0.5" onclick="setRating(3)"></i>
+                  <i class="fa-solid fa-star cursor-pointer p-0.5" onclick="setRating(4)"></i>
+                  <i class="fa-solid fa-star cursor-pointer p-0.5" onclick="setRating(5)"></i>
+                </div>
+              </div>
+
+              <div>
+                <label for="note-repurchase" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Would Buy Full Pouch?</label>
+                <select id="note-repurchase" class="w-full min-h-[42px] bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-matcha-500 focus:outline-none">
+                  <option value="Definitely! Holiday Favorite">Definitely! Holiday Favorite</option>
+                  <option value="Yes, would buy again">Yes, would buy again</option>
+                  <option value="Nice as an occasional treat">Nice as an occasional treat</option>
+                  <option value="Not my personal favorite">Not my personal favorite</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Save & Export Buttons -->
+            <div class="space-y-2.5 pt-2">
+              <button type="submit" class="w-full min-h-[48px] px-5 rounded-xl bg-matcha-600 hover:bg-matcha-700 active:scale-[0.98] text-white text-sm font-bold transition-all shadow-md shadow-matcha-600/20 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-floppy-disk"></i> Save to My Tea Journal
+              </button>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="exportNoteToCSV()" class="min-h-[42px] px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-file-csv"></i> Export CSV
+                </button>
+                <button type="button" onclick="exportSingleJSON()" class="min-h-[42px] px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 active:scale-95 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-file-code"></i> Export JSON
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: SAVED LOG HISTORY                                 -->
+      <!-- ========================================================= -->
+      <div id="view-history" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-slate-900">Saved Tasting Log</h2>
+              <p class="text-xs text-slate-500">Your personal 12 Days & TasTea tasting notes</p>
+            </div>
+            <span id="log-count-pill" class="px-2.5 py-1 rounded-full bg-matcha-50 border border-matcha-200 text-matcha-800 text-xs font-bold">0 Notes</span>
+          </div>
+
+          <!-- Backup & Import Action Row -->
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <input type="file" id="import-json-file" accept=".json" class="hidden" onchange="handleFileImport(event)">
+            <button type="button" onclick="triggerImportJSON()" class="min-h-[40px] px-2 rounded-xl bg-ambertea-600 hover:bg-ambertea-800 active:scale-95 text-white text-[11px] font-bold flex items-center justify-center gap-1">
+              <i class="fa-solid fa-file-import"></i> Import
+            </button>
+            <button type="button" onclick="exportAllJSON()" class="min-h-[40px] px-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 active:scale-95 text-white text-[11px] font-bold flex items-center justify-center gap-1">
+              <i class="fa-solid fa-file-export"></i> JSON All
+            </button>
+            <button type="button" onclick="exportAllCSV()" class="min-h-[40px] px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-[11px] font-bold flex items-center justify-center gap-1">
+              <i class="fa-solid fa-file-csv"></i> CSV All
+            </button>
+          </div>
+
+          <!-- Saved Cards List -->
+          <div id="history-container" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 max-w-lg mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 pt-2 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+      <div class="grid grid-cols-3 gap-1">
+        <button id="nav-brew-btn" type="button" onclick="switchTab('brew')" class="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-matcha-700 bg-matcha-50 font-bold transition-all">
+          <i class="fa-solid fa-stopwatch text-base"></i>
+          <span class="text-[11px]">Timer & Brew</span>
+        </button>
+
+        <button id="nav-notes-btn" type="button" onclick="switchTab('notes')" class="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-800 font-semibold transition-all">
+          <i class="fa-solid fa-pen-fancy text-base"></i>
+          <span class="text-[11px]">Tasting Notes</span>
+        </button>
+
+        <button id="nav-history-btn" type="button" onclick="switchTab('history')" class="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-800 font-semibold transition-all relative">
+          <div class="relative">
+            <i class="fa-solid fa-book-open text-base"></i>
+            <span id="history-badge" class="absolute -top-1.5 -right-3 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-matcha-600 text-white leading-tight">0</span>
+          </div>
+          <span class="text-[11px]">Saved Log</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 pointer-events-none transition-all duration-300 z-50 bg-slate-900/95 text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2.5 text-xs font-semibold max-w-[90vw]">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-matcha-500 text-sm"></i>
+    <span id="toast-message" class="truncate">Saved!</span>
+  </div>
+
+  <script>
+    const FALLBACK_IMG = "https://placehold.co/600x400/e5ede0/3c5230?text=TasTea+Blend";
+
+    // Complete TasTea Catalog: All 12 Days of Christmas + Classic TasTea Blends
+    const TASTEA_PRODUCTS = [
+      // --- 12 DAYS OF CHRISTMAS COLLECTION ---
+      {
+        id: 'day-1-magical-christmas',
+        day: 1,
+        collection: 'christmas',
+        name: 'Day 1: Magical Christmas',
+        shortName: 'Magical Christmas',
+        category: 'Spiced Black & Herbal Blend',
+        temp: '205°F (96°C)',
+        timeSec: 270, // 4.5 mins
+        timeDisplay: '4 - 5 mins',
+        ratio: '1 tsp / 8 oz water',
+        caffeine: 'Low 2/5',
+        icon: 'fa-candy-cane',
+        tip: 'Pour hot water just off the boil over the leaves. Steep 4–5 minutes to release both cool peppermint and warm holiday spices.',
+        desc: 'Magical Christmas blend is bursting with the flavours of candy cane, peppermint, and warming spices such as ginger, cinnamon, and nutmeg. The rich red liquor color and carefully selected ingredients, including black teas, hibiscus, sunflower petals, and rooibos, make every sip a cozy experience. It\'s like Christmas in a cup!',
+        origin: 'India, Sri Lanka, China, South Africa, Egypt, Thailand, USA',
+        ingredients: 'Black tea, peppermint, hibiscus, sunflower petals, calendula, rooibos, ginger, cinnamon, cardamom, clove, nutmeg, black & white pepper',
+        funFact: 'The Christmas tea tradition evolved from drinking a spiced alcoholic beverage while singing carols in Europe. Victorian teetotalers replaced alcohol with spiced tea, creating the Christmas tea parties we love today.',
+        link: 'https://www.tastea.store/product-page/tastea-classic-christmas',
+        imageUrl: 'https://static.wixstatic.com/media/d5ec59_33877572312f43c19ac6511c77a69c7e~mv2.jpg/v1/fill/w_548,h_339,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d5ec59_33877572312f43c19ac6511c77a69c7e~mv2.jpg'
+      },
+      {
+        id: 'day-2-minty-happiness',
+        day: 2,
+        collection: 'christmas',
+        name: 'Day 2: Minty Happiness',
+        shortName: 'Minty Happiness',
+        category: 'Herbal Mint',
+        temp: '212°F (100°C)',
+        timeSec: 300, // 5 mins
+        timeDisplay: '5 mins',
+        ratio: '1.5 tsp / 8 oz water',
+        caffeine: 'None 0/5',
+        icon: 'fa-leaf',
+        tip: 'Cover your mug while steeping for 5 minutes so the aromatic menthol essential oils stay in your cup rather than escaping with the steam.',
+        desc: 'Minty Happiness is an organic peppermint herbal tea that has a refreshing and soothing taste. This tea is naturally caffeine-free and perfect for those who crave a refreshing and invigorating drink. With its pungent, cool, and fresh menthol flavour, it’s sure to leave you feeling revitalized.',
+        origin: 'Washington, USA',
+        ingredients: 'Peppermint leaves',
+        funFact: 'Peppermint can help with digestion, focus, and freshening your breath—plus it has natural antibacterial properties and helps ease congestion.',
+        link: 'https://www.tastea.store/product-page/mint',
+        imageUrl: 'https://static.wixstatic.com/media/d5ec59_cb3a917089454fc092d401cc450dc7b9~mv2.jpg?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'day-3-mighty-masala-chai',
+        day: 3,
+        collection: 'christmas',
+        name: 'Day 3: Mighty Masala Chai',
+        shortName: 'Mighty Masala Chai',
+        category: 'Spiced Black Tea',
+        temp: '212°F (100°C)',
+        timeSec: 300, // 5 mins
+        timeDisplay: '5 mins',
+        ratio: '1.5 tsp / 8 oz water',
+        caffeine: 'Medium 3/5',
+        icon: 'fa-pepper-hot',
+        tip: 'Steep full boiling water for 5 minutes. For a cozy holiday chai latte, top with steamed milk and a drizzle of honey or maple syrup.',
+        desc: 'Mighty Masala Chai is a bold delicious black tea masala blend made with pure ground cardamom, cinnamon, ginger, black pepper and cloves. These aromatic spices offer anti-inflammatory, immunity building, & blood sugar balancing benefits! Make it a latte by using milk!',
+        origin: 'India',
+        ingredients: 'Organic Black tea, cardamom, cinnamon, ginger, pepper and clove',
+        funFact: 'Masala Chai traces its roots to Ayurvedic kadha, a traditional Indian herbal decoction brewed thousands of years ago to ease discomfort, support digestion, and warm the body.',
+        link: 'https://www.tastea.store/product-page/mighty-masala-chai',
+        imageUrl: 'https://static.wixstatic.com/media/d5ec59_bb469554195b4d399a2ab562eea92113~mv2.jpg/v1/fill/w_548,h_506,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d5ec59_bb469554195b4d399a2ab562eea92113~mv2.jpg'
+      },
+      {
+        id: 'day-4-coconut-cream-rooibos',
+        day: 4,
+        collection: 'christmas',
+        name: 'Day 4: Coconut Cream Rooibos',
+        shortName: 'Coconut Cream Rooibos',
+        category: 'Creamy Herbal Rooibos',
+        temp: '212°F (100°C)',
+        timeSec: 330, // 5.5 mins
+        timeDisplay: '5 - 6 mins',
+        ratio: '1.5 tsp / 8 oz water',
+        caffeine: 'None 0/5',
+        icon: 'fa-mug-saucer',
+        tip: 'Rooibos never turns bitter! Steep a generous 5–6 minutes in boiling water to melt the caramel pieces into a velvety dessert cup.',
+        desc: 'Coconut Cream Rooibos is a delightful blend of creamy coconut, sweet caramel, and rich rooibos. With a delicate taste of coconut and a hint of caramel sweetness from the cream caramel pieces, this soothing premium tea is perfect for any time of day.',
+        origin: 'Germany / South Africa',
+        ingredients: 'Rooibos, coconut, cream-caramel (sweetened condensed skimmed milk, sugar, glucose syrup, butter fat), natural flavour, cornflowers',
+        funFact: 'Rooibos tea is naturally high in antioxidants and contains essential minerals such as calcium, iron, potassium, copper, manganese, magnesium, and zinc.',
+        link: 'https://www.tastea.store/product-page/caramel-rooibos-bliss',
+        imageUrl: 'https://static.wixstatic.com/media/0169d9_8f9e5e994274429cb1b6ddf0b2823ede~mv2.png/v1/fill/w_548,h_459,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/0169d9_8f9e5e994274429cb1b6ddf0b2823ede~mv2.png'
+      },
+      {
+        id: 'day-5-oolong-a-melon',
+        day: 5,
+        collection: 'christmas',
+        name: 'Day 5: Oolong-a-melon',
+        shortName: 'Oolong-a-melon',
+        category: 'Fruity Oolong Tea',
+        temp: '190°F (88°C)',
+        timeSec: 210, // 3.5 mins
+        timeDisplay: '3.5 mins',
+        ratio: '1 tsp / 8 oz water',
+        caffeine: 'Low 1/5',
+        icon: 'fa-cloud-sun',
+        tip: 'Use 190°F water so the rolled Ti Kuan Yin oolong leaves unfurl gently without scorching. Great for a second steep too!',
+        desc: 'Oolong-a-melon is a unique blend featuring premium Ti Kuan Yin oolong tea sourced from Fujian province in China and paired with papaya pieces, plum, and safflower petals to produce a delightful watermelon flavour!',
+        origin: 'Fujian, China / Petchabun, Thailand',
+        ingredients: 'Oolong tea, papaya pieces, plum, safflower petals, natural flavors',
+        funFact: 'There are more than 1,200 watermelon varieties worldwide, each with its own unique size, color, and sweetness level.',
+        link: 'https://www.tastea.store/product-page/oolong-a-melon',
+        imageUrl: 'https://static.wixstatic.com/media/0169d9_21da870674ce448aa5c4a5a955381aa1~mv2.jpg/v1/fill/w_548,h_553,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/0169d9_21da870674ce448aa5c4a5a955381aa1~mv2.jpg'
+      },
+      {
+        id: 'day-6-dreamy-creamy-earl-grey',
+        day: 6,
+        collection: 'christmas',
+        name: 'Day 6: Dreamy Creamy Earl Grey',
+        shortName: 'Dreamy Creamy Earl Grey',
+        category: 'Creamy Black Tea',
+        temp: '200°F (93°C)',
+        timeSec: 240, // 4 mins
+        timeDisplay: '4 mins',
+        ratio: '1 tsp / 8 oz water',
+        caffeine: 'Medium 3/5',
+        icon: 'fa-mug-hot',
+        tip: 'Infused with fragrant bergamot and a smooth hint of vanilla cream. Delicious plain or turned into a London Fog with frothed milk.',
+        desc: 'Dreamy Creamy Earl Grey is crafted with the highest quality ingredients to create a truly luxurious drinking experience. Grown and harvested in Sri Lanka, this blend features a full-bodied flavour with hints of citrus, floral, and cream, perfectly balanced with vanilla.',
+        origin: 'Sri Lanka',
+        ingredients: 'Organic Black loose leaf tea, cornflower, oil of bergamot, natural flavor',
+        funFact: 'Earl Grey dates back to the 1800s and was named after UK Prime Minister Charles, 2nd Earl Grey!',
+        link: 'https://www.tastea.store/product-page/dreamy-creamy-earl-grey',
+        imageUrl: 'https://static.wixstatic.com/media/0169d9_354b6bd13fd3404dbf1284254642e9f3~mv2.jpg/v1/fill/w_548,h_590,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/0169d9_354b6bd13fd3404dbf1284254642e9f3~mv2.jpg'
+      },
+      {
+        id: 'day-7-gn-tranquili-tea',
+        day: 7,
+        collection: 'christmas',
+        name: 'Day 7: GN Tranquili-tea',
+        shortName: 'GN Tranquili-tea',
+        category: 'Calming Herbal Blend',
+        temp: '212°F (100°C)',
+        timeSec: 360, // 6 mins
+        timeDisplay: '5 - 7 mins',
+        ratio: '1.5 tsp / 8 oz water',
+        caffeine: 'None 0/5',
+        icon: 'fa-moon',
+        tip: 'Steep a full 6 minutes before bedtime to extract the soothing essential oils from chamomile blossoms and lemongrass.',
+        desc: 'GN (good night) Tranquili-tea is a soothing and calming tea blend specially designed to promote relaxation, tranquility, and sleep. Chamomile, lemongrass, peppermint, and rooibos work together to help unwind after a long day.',
+        origin: 'Africa, Thailand',
+        ingredients: 'Chamomile Blossoms, Organic Rooibos, Peppermint leaves, Organic Lemongrass',
+        funFact: 'Humans are the only mammals that willingly delay sleep!',
+        link: 'https://www.tastea.store/product-page/gn-tranquili-tea',
+        imageUrl: 'https://static.wixstatic.com/media/d5ec59_d7bfa469bd5549a887b2c7ef5cb41775~mv2.jpg/v1/fill/w_548,h_574,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d5ec59_d7bfa469bd5549a887b2c7ef5cb41775~mv2.jpg'
+      },
+      {
+        id: 'day-8-healthy-hibiscus',
+        day: 8,
+        collection: 'christmas',
+        name: 'Day 8: Healthy Hibiscus',
+        shortName: 'Healthy Hibiscus',
+        category: 'Fruity Herbal Tea',
+        temp: '212°F (100°C)',
+        timeSec: 300, // 5 mins
+        timeDisplay: '5 mins',
+        ratio: '1.5 tsp / 8 oz water',
+        caffeine: 'None 0/5',
+        icon: 'fa-spa',
+        tip: 'Brew hot for a tart, cranberry-like ruby infusion, or sweeten lightly with honey and pour over ice for a festive refresher.',
+        desc: 'Healthy Hibiscus is an herbal tea that offers a beautiful deep red infusion reminiscent of grenadine. With a lively, tart taste similar to lemonade, this caffeine-free flower tea provides a refreshing dose of Vitamin C.',
+        origin: 'Egypt (Nile River Delta, Fayoum)',
+        ingredients: 'Hibiscus petals',
+        funFact: 'Hibiscus helps replace electrolytes after activity and studies show drinking hibiscus tea can help support healthy blood pressure.',
+        link: 'https://www.tastea.store/product-page/healthy-hibiscus',
+        imageUrl: 'https://static.wixstatic.com/media/0169d9_6b4f6dfbf1dc4b73ac0465a99323bbf0~mv2.jpg/v1/fill/w_548,h_412,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/0169d9_6b4f6dfbf1dc4b73ac0465a99323bbf0~mv2.jpg'
+      },
+      {
+        id: 'day-9-jasmine-blossom',
+        day: 9,
+        collection: 'christmas',
+        name: 'Day 9: Jasmine Blossom',
+        shortName: 'Jasmine Blossom',
+        category: 'Scented Green Tea',
+        temp: '175°F (80°C)',
+        timeSec: 180, // 3 mins
+        timeDisplay: '3 mins',
+        ratio: '1 tsp / 8 oz water',
+        caffeine: 'Low 1/5',
+        icon: 'fa-seedling',
+        tip: 'Let boiled water cool for ~3 minutes to 175°F before pouring so the green tea stays sweet and never turns grassy or bitter.',
+        desc: 'Jasmine Blossom is a delightful Chinese green tea scented with specially selected May jasmine blossoms. The result is a tea that is both refreshing and soothing, with a captivating floral character and subtle sweetness.',
+        origin: 'Fujian, China',
+        ingredients: 'Green tea, Jasmine flowers',
+        funFact: 'According to traditional Chinese medicine, jasmine belongs to the "yang" food group, balancing out the cooling "yin" nature of green tea.',
+        link: 'https://www.tastea.store/product-page/jasmine-blossom',
+        imageUrl: 'https://static.wixstatic.com/media/0169d9_cc7b3189635f4f7f8c9d2c7014ea3385~mv2.jpg/v1/fill/w_548,h_548,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/0169d9_cc7b3189635f4f7f8c9d2c7014ea3385~mv2.jpg'
+      },
+      {
+        id: 'day-10-spiced-chai-rooibos',
+        day: 10,
+        collection: 'christmas',
+        name: 'Day 10: Spiced Chai Rooibos',
+        shortName: 'Spiced Chai Rooibos',
+        category: 'Spiced Herbal Rooibos',
+        temp: '212°F (100°C)',
+        timeSec: 330, // 5.5 mins
+        timeDisplay: '5 - 6 mins',
+        ratio: '1.5 tsp / 8 oz water',
+        caffeine: 'None 0/5',
+        icon: 'fa-fire-flame-curved',
+        tip: 'All the cozy masala chai warmth with zero caffeine! Steep 5–6 minutes and enjoy straight or with warm oat/dairy milk.',
+        desc: 'Spiced Chai Rooibos is a delicious blend of South African rooibos tea and traditional Indian spices including cinnamon, ginger, cardamom, cloves, nutmeg, and pepper. Perfect for a cozy caffeine-free evening.',
+        origin: 'Cederberg, South Africa / Kerala, India / Petchabun, Thailand',
+        ingredients: 'Rooibos, Ginger, Cinnamon, Cardamom, Black + White pepper, Clove, Nutmeg',
+        funFact: 'Chai is the Hindi word for tea and "Chai" is also the Hebrew word for life—so CHAI = TEA LIFE!',
+        link: 'https://www.tastea.store/product-page/spiced-chai-rooibos',
+        imageUrl: 'https://static.wixstatic.com/media/0169d9_1545466acafc4957bdd1bffd6048af0a~mv2.jpg/v1/fill/w_548,h_538,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/0169d9_1545466acafc4957bdd1bffd6048af0a~mv2.jpg'
+      },
+      {
+        id: 'day-11-momma-zen-blend',
+        day: 11,
+        collection: 'christmas',
+        name: 'Day 11: Momma Zen Blend',
+        shortName: 'Momma Zen Blend',
+        category: 'Calming Green & Herbal Blend',
+        temp: '175°F (80°C)',
+        timeSec: 180, // 3 mins
+        timeDisplay: '3 mins',
+        ratio: '1 tsp / 8 oz water',
+        caffeine: 'Low 1/5',
+        icon: 'fa-heart',
+        tip: 'Keep water around 175°F for 3 minutes to protect the delicate Japanese Sencha green tea while releasing soothing chamomile and lemongrass.',
+        desc: 'Momma Zen Blend combines Japanese Sencha green tea with calming chamomile blossoms, soothing peppermint leaves, and bright lemongrass to promote calm focus and serenity.',
+        origin: 'Japan, Egypt, Thailand',
+        ingredients: 'Green tea, Peppermint leaves, Lemongrass, Chamomile blossoms',
+        funFact: 'Celebrations of motherhood date back to ancient Greek and Roman spring festivals honoring mother goddesses Rhea and Cybele.',
+        link: 'https://www.tastea.store/product-page/momma-zen-blend',
+        imageUrl: 'https://static.wixstatic.com/media/d5ec59_d7bfa469bd5549a887b2c7ef5cb41775~mv2.jpg/v1/fill/w_548,h_574,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d5ec59_d7bfa469bd5549a887b2c7ef5cb41775~mv2.jpg'
+      },
+      {
+        id: 'day-12-monks-medley',
+        day: 12,
+        collection: 'christmas',
+        name: "Day 12: Monk's Medley",
+        shortName: "Monk's Medley",
+        category: 'Flavored Black Tea',
+        temp: '200°F (93°C)',
+        timeSec: 240, // 4 mins
+        timeDisplay: '4 mins',
+        ratio: '1 tsp / 8 oz water',
+        caffeine: 'Medium 3/5',
+        icon: 'fa-star',
+        tip: 'Steep 4 minutes at 200°F. Notice the sweet, toasty vanilla and grenadine bouquet—wonderful both hot and iced.',
+        desc: "Monk's Medley is a rich black tea blend adorned with calendula, marigold, and sunflower petals, layered with indulgent natural notes of vanilla and grenadine for a sweet, toasty finish.",
+        origin: 'Sri Lanka, Kenya, India, Egypt, Poland',
+        ingredients: 'Black tea, Calendula, Marigold, Sunflower petals, natural flavor',
+        funFact: 'Originally, it is believed this style of blend was developed by monks to stay alert and centered during long periods of meditation.',
+        link: 'https://www.tastea.store/product-page/monk-s-medley',
+        imageUrl: 'https://static.wixstatic.com/media/0169d9_d942a414a6124e92b1d0360d49ef690a~mv2.jpg/v1/fill/w_548,h_559,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/0169d9_d942a414a6124e92b1d0360d49ef690a~mv2.jpg'
+      },
+
+      // --- CLASSIC TASTEA COLLECTION ---
+      {
+        id: 'genmaicha-serendipity',
+        collection: 'classic',
+        name: "Genmaicha's Serendipity",
+        shortName: "Genmaicha's Serendipity",
+        category: 'Green Tea & Roasted Rice',
+        temp: '180°F (82°C)',
+        timeSec: 150,
+        timeDisplay: '2.5 mins',
+        ratio: '1.5 tsp / 8 oz water',
+        caffeine: 'Low 1/5',
+        icon: 'fa-bowl-rice',
+        tip: 'Traditional Japanese green tea blended with toasted brown rice. Savory, nutty, and comforting.',
+        desc: 'Traditional Japanese green tea blended with toasted brown rice. Savory, nutty, and comforting with a warm popcorn-like aroma.',
+        origin: 'Japan',
+        ingredients: 'Japanese green tea, roasted brown rice',
+        funFact: 'Genmaicha was historically known as "popcorn tea" because some rice kernels pop during the roasting process!',
+        link: 'https://www.tastea.store',
+        imageUrl: FALLBACK_IMG
+      },
+      {
+        id: 'magic-matcha',
+        collection: 'classic',
+        name: 'Magic Matcha Ceremonial',
+        shortName: 'Magic Matcha Ceremonial',
+        category: 'Matcha Green Tea',
+        temp: '160°F (70°C)',
+        timeSec: 60,
+        timeDisplay: '1 min whisk',
+        ratio: '1/2 tsp / 2 oz water',
+        caffeine: 'High 4/5',
+        icon: 'fa-whiskey-glass',
+        tip: 'Sift powder, add 160°F warm water, and whisk briskly in a W-shape until rich emerald micro-foam forms.',
+        desc: 'Stone-ground ceremonial grade green tea powder offering vibrant umami sweetness and sustained calm energy.',
+        origin: 'Uji, Japan',
+        ingredients: '100% stone-ground ceremonial green tea leaves',
+        funFact: 'Because you consume the entire shade-grown tea leaf in powdered form, matcha provides concentrated L-theanine and antioxidants.',
+        link: 'https://www.tastea.store',
+        imageUrl: FALLBACK_IMG
+      },
+      {
+        id: 'imperial-oolong',
+        collection: 'classic',
+        name: 'Imperial Oolong Reserve',
+        shortName: 'Imperial Oolong Reserve',
+        category: 'Oolong Tea',
+        temp: '190°F (88°C)',
+        timeSec: 210,
+        timeDisplay: '3 - 4 mins',
+        ratio: '1 tsp / 8 oz water',
+        caffeine: 'Low-Med 2/5',
+        icon: 'fa-cloud-sun',
+        tip: 'Semi-oxidized leaf with orchid floral aromas and a lingering sweet finish. Can be re-steeped up to 4 times!',
+        desc: 'Semi-oxidized rolled oolong leaf with orchid floral aromas and a lingering creamy-sweet finish.',
+        origin: 'Fujian, China',
+        ingredients: 'Whole leaf oolong tea',
+        funFact: 'Oolong tea sits right between green and black tea in oxidation, unlocking complex floral and stone-fruit aromatics.',
+        link: 'https://www.tastea.store',
+        imageUrl: FALLBACK_IMG
+      },
+      {
+        id: 'silver-needle-white',
+        collection: 'classic',
+        name: 'Silver Needle White Tea',
+        shortName: 'Silver Needle White Tea',
+        category: 'White Tea',
+        temp: '175°F (80°C)',
+        timeSec: 300,
+        timeDisplay: '4 - 5 mins',
+        ratio: '2 tsp / 8 oz water',
+        caffeine: 'Low 1/5',
+        icon: 'fa-feather',
+        tip: 'Tender downy buds harvested in early spring. Subtle melon sweetness and ultra-smooth body.',
+        desc: 'Tender silvery buds harvested in early spring, offering delicate honeydew sweetness and an ultra-silky mouthfeel.',
+        origin: 'Fujian, China',
+        ingredients: '100% Silver Needle white tea buds',
+        funFact: 'Silver Needle is made exclusively from unopened spring tea buds covered in fine white down.',
+        link: 'https://www.tastea.store',
+        imageUrl: FALLBACK_IMG
+      },
+      {
+        id: 'custom-blend',
+        collection: 'classic',
+        name: 'Custom / Other TasTea Blend',
+        shortName: 'Custom Blend',
+        category: 'Custom Brew',
+        temp: '195°F (90°C)',
+        timeSec: 180,
+        timeDisplay: '3 mins',
+        ratio: '1 tsp / 8 oz water',
+        caffeine: 'Varies',
+        icon: 'fa-sliders',
+        tip: 'Custom brewing setup. Use the +/- 10s and +/- 30s buttons to dial in your exact steep time.',
+        desc: 'Brewing another favorite loose-leaf blend from your TasTea collection. Customize your steep time and log your tasting notes!',
+        origin: 'Global Tea Gardens',
+        ingredients: 'Loose leaf tea blend',
+        funFact: 'Adjusting water temperature by even 15°F can highlight completely different sweet or floral notes in the same tea!',
+        link: 'https://www.tastea.store',
+        imageUrl: FALLBACK_IMG
+      }
+    ];
+
+    const COLOR_SWATCHES = [
+      { name: 'Pale Champagne', hex: '#fef9c3' },
+      { name: 'Jade Green', hex: '#bbf7d0' },
+      { name: 'Golden Honey', hex: '#facc15' },
+      { name: 'Rich Amber', hex: '#f97316' },
+      { name: 'Hibiscus Ruby', hex: '#be123c' },
+      { name: 'Deep Mahogany', hex: '#451a03' }
+    ];
+
+    const AROMA_TAGS = [
+      'Peppermint', 'Spiced', 'Cinnamon', 'Floral', 'Fruity',
+      'Creamy', 'Vanilla', 'Citrus', 'Malty', 'Earthy', 'Honey', 'Nutty'
+    ];
+
+    // App State
+    let currentSelectedTea = TASTEA_PRODUCTS[0];
+    let timerInterval = null;
+    let totalSeconds = currentSelectedTea.timeSec;
+    let remainingSeconds = totalSeconds;
+    let isTimerRunning = false;
+    let isSoundEnabled = true;
+    let selectedColorHex = COLOR_SWATCHES[3].hex;
+    let selectedAromaTags = [];
+    let currentRating = 5;
+    let isDetailsOpen = true;
+    let wakeLock = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTeaDropdown();
+      initDayPills();
+      initColorSwatches();
+      initAromaTags();
+      setRating(5);
+      applyTeaSelection(TASTEA_PRODUCTS[0]);
+      renderHistoryLog();
+    });
+
+    // Populate Dropdown with Optgroups
+    function initTeaDropdown() {
+      const selectEl = document.getElementById('tea-select');
+      const christmasTeas = TASTEA_PRODUCTS.filter(t => t.collection === 'christmas');
+      const classicTeas = TASTEA_PRODUCTS.filter(t => t.collection === 'classic');
+
+      selectEl.innerHTML = `
+        <optgroup label="🎄 12 Days of Christmas Collection">
+          ${christmasTeas.map(t => `<option value="${t.id}">${t.name} (${t.category})</option>`).join('')}
+        </optgroup>
+        <optgroup label="🍃 Classic TasTea Blends">
+          ${classicTeas.map(t => `<option value="${t.id}">${t.name} (${t.category})</option>`).join('')}
+        </optgroup>
+      `;
+    }
+
+    // Populate 12 Days Quick Pills
+    function initDayPills() {
+      const container = document.getElementById('day-pills-container');
+      const christmasTeas = TASTEA_PRODUCTS.filter(t => t.collection === 'christmas');
+      container.innerHTML = christmasTeas.map(t => `
+        <button type="button" id="pill-${t.id}" onclick="selectTeaById('${t.id}')"
+          class="shrink-0 min-h-[34px] px-3 rounded-full text-xs font-bold border transition-all active:scale-95 bg-slate-50 border-slate-200 text-slate-600">
+          Day ${t.day}
+        </button>
+      `).join('');
+    }
+
+    function updateDayPillHighlight(tea) {
+      const allPills = document.querySelectorAll('#day-pills-container button');
+      allPills.forEach(btn => {
+        btn.className = 'shrink-0 min-h-[34px] px-3 rounded-full text-xs font-bold border transition-all active:scale-95 bg-slate-50 border-slate-200 text-slate-600';
+      });
+
+      const indicator = document.getElementById('day-pill-indicator');
+      if (tea.day) {
+        const activeBtn = document.getElementById(`pill-${tea.id}`);
+        if (activeBtn) {
+          activeBtn.className = 'shrink-0 min-h-[34px] px-3 rounded-full text-xs font-bold border transition-all active:scale-95 bg-matcha-600 border-matcha-600 text-white shadow-sm';
+          activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+        indicator.textContent = `Day ${tea.day} of 12`;
+      } else {
+        indicator.textContent = 'Classic Blend';
+      }
+    }
+
+    function selectTeaById(id) {
+      const selectEl = document.getElementById('tea-select');
+      selectEl.value = id;
+      onTeaSelectionChange();
+    }
+
+    function onTeaSelectionChange() {
+      const selectedId = document.getElementById('tea-select').value;
+      const tea = TASTEA_PRODUCTS.find(t => t.id === selectedId);
+      if (tea) {
+        applyTeaSelection(tea);
+      }
+    }
+
+    function applyTeaSelection(tea) {
+      currentSelectedTea = tea;
+
+      // Update Brew View Header & Specs
+      document.getElementById('active-tea-name').textContent = tea.name;
+      document.getElementById('active-tea-icon').className = `fa-solid ${tea.icon} text-ambertea-600 shrink-0`;
+      document.getElementById('recipe-temp').textContent = tea.temp;
+      document.getElementById('recipe-time').textContent = tea.timeDisplay;
+      document.getElementById('recipe-ratio').textContent = tea.ratio;
+      document.getElementById('recipe-caffeine').textContent = tea.caffeine;
+      document.getElementById('recipe-tip').textContent = tea.tip;
+
+      // Update Rich Details Drawer
+      document.getElementById('tea-image').src = tea.imageUrl || FALLBACK_IMG;
+      document.getElementById('tea-image').alt = tea.name;
+      document.getElementById('tea-category-badge').textContent = tea.category;
+      document.getElementById('tea-description').textContent = tea.desc;
+      document.getElementById('tea-origin').textContent = tea.origin;
+      document.getElementById('tea-ingredients').textContent = tea.ingredients;
+      document.getElementById('tea-funfact').textContent = tea.funFact;
+      document.getElementById('tea-store-link').href = tea.link || 'https://www.tastea.store';
+
+      // Pre-fill Tasting Journal Form
+      document.getElementById('note-tea-name').value = tea.name;
+      document.getElementById('note-tea-category').value = tea.category;
+      document.getElementById('note-steep-time').value = `${tea.timeDisplay} @ ${tea.temp}`;
+
+      updateDayPillHighlight(tea);
+      resetTimer();
+    }
+
+    function toggleTeaDetails() {
+      isDetailsOpen = !isDetailsOpen;
+      const body = document.getElementById('tea-details-body');
+      const chevron = document.getElementById('tea-details-chevron');
+      body.classList.toggle('hidden', !isDetailsOpen);
+      chevron.style.transform = isDetailsOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    // =========================================================
+    // TIMER & WAKE LOCK LOGIC
+    // =========================================================
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !wakeLock) {
+          wakeLock = await navigator.wakeLock.request('screen');
+        }
+      } catch (e) {}
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (wakeLock) {
+          wakeLock.release();
+          wakeLock = null;
+        }
+      } catch (e) {}
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      if (remainingSeconds <= 0) {
+        remainingSeconds = totalSeconds;
+      }
+      isTimerRunning = true;
+      requestWakeLock();
+
+      const btn = document.getElementById('btn-start-pause');
+      document.getElementById('btn-start-label').textContent = 'Pause Steep';
+      document.getElementById('btn-start-icon').className = 'fa-solid fa-pause';
+      document.getElementById('timer-status-text').textContent = 'Steeping in progress...';
+      btn.classList.remove('bg-matcha-600', 'hover:bg-matcha-700');
+      btn.classList.add('bg-ambertea-600', 'hover:bg-ambertea-800');
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          onTimerFinished();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isTimerRunning = false;
+      clearInterval(timerInterval);
+      releaseWakeLock();
+
+      const btn = document.getElementById('btn-start-pause');
+      document.getElementById('btn-start-label').textContent = 'Resume Steep';
+      document.getElementById('btn-start-icon').className = 'fa-solid fa-play';
+      document.getElementById('timer-status-text').textContent = 'Paused';
+      btn.classList.remove('bg-ambertea-600', 'hover:bg-ambertea-800');
+      btn.classList.add('bg-matcha-600', 'hover:bg-matcha-700');
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      totalSeconds = currentSelectedTea.timeSec;
+      remainingSeconds = totalSeconds;
+      document.getElementById('btn-start-label').textContent = 'Start Steep Timer';
+      document.getElementById('timer-status-text').textContent = 'Ready to steep';
+      updateTimerDisplay();
+    }
+
+    function adjustTime(seconds) {
+      remainingSeconds = Math.max(0, remainingSeconds + seconds);
+      if (!isTimerRunning) {
+        totalSeconds = Math.max(remainingSeconds, 10);
+      } else if (remainingSeconds > totalSeconds) {
+        totalSeconds = remainingSeconds;
+      }
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      document.getElementById('timer-display').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const circle = document.getElementById('timer-progress');
+      const circumference = 2 * Math.PI * 44;
+      const offset = circumference - (remainingSeconds / (totalSeconds || 1)) * circumference;
+      circle.style.strokeDasharray = `${circumference}`;
+      circle.style.strokeDashoffset = `${offset}`;
+    }
+
+    function onTimerFinished() {
+      isTimerRunning = false;
+      releaseWakeLock();
+
+      const btn = document.getElementById('btn-start-pause');
+      btn.classList.remove('bg-ambertea-600', 'hover:bg-ambertea-800');
+      btn.classList.add('bg-matcha-600', 'hover:bg-matcha-700');
+
+      document.getElementById('timer-status-text').textContent = 'Steeping Complete! Enjoy!';
+      document.getElementById('btn-start-label').textContent = 'Brew Again';
+      document.getElementById('btn-start-icon').className = 'fa-solid fa-rotate-right';
+
+      if (isSoundEnabled) {
+        playChimeSound();
+      }
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+      }
+
+      showToast('Steeping complete! Ready to taste.', 'fa-mug-hot');
+    }
+
+    function playChimeSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const freqs = [659.25, 830.61, 987.77, 1318.51];
+        freqs.forEach((freq, index) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.16);
+          gain.gain.setValueAtTime(0.28, ctx.currentTime + index * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + index * 0.16 + 1.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + index * 0.16);
+          osc.stop(ctx.currentTime + index * 0.16 + 1.2);
+        });
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      isSoundEnabled = !isSoundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (isSoundEnabled) {
+        icon.className = 'fa-solid fa-volume-high text-matcha-600';
+        label.textContent = 'Chime On';
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+        label.textContent = 'Muted';
+      }
+    }
+
+    // =========================================================
+    // TASTING JOURNAL LOGIC
+    // =========================================================
+    function initColorSwatches() {
+      const container = document.getElementById('color-swatches');
+      container.innerHTML = COLOR_SWATCHES.map((swatch, idx) => `
+        <button type="button" onclick="selectColor('${swatch.hex}', this)"
+          title="${swatch.name}"
+          class="w-10 h-10 rounded-full border-2 border-white shadow-sm transition-transform active:scale-95 ${idx === 3 ? 'ring-2 ring-matcha-600 scale-110' : ''}"
+          style="background-color: ${swatch.hex};">
+        </button>
+      `).join('');
+    }
+
+    function selectColor(hex, btnEl) {
+      selectedColorHex = hex;
+      document.querySelectorAll('#color-swatches button').forEach(b => {
+        b.classList.remove('ring-2', 'ring-matcha-600', 'scale-110');
+      });
+      btnEl.classList.add('ring-2', 'ring-matcha-600', 'scale-110');
+    }
+
+    function initAromaTags() {
+      const container = document.getElementById('aroma-tags');
+      container.innerHTML = AROMA_TAGS.map(tag => `
+        <button type="button" onclick="toggleAromaTag('${tag}', this)"
+          class="min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 active:scale-95 transition-colors">
+          + ${tag}
+        </button>
+      `).join('');
+    }
+
+    function toggleAromaTag(tag, btnEl) {
+      const idx = selectedAromaTags.indexOf(tag);
+      if (idx > -1) {
+        selectedAromaTags.splice(idx, 1);
+        btnEl.className = 'min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 active:scale-95 transition-colors';
+        btnEl.textContent = `+ ${tag}`;
+      } else {
+        selectedAromaTags.push(tag);
+        btnEl.className = 'min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-semibold bg-matcha-600 border border-matcha-600 text-white active:scale-95 transition-colors';
+        btnEl.textContent = `✓ ${tag}`;
+      }
+    }
+
+    function setRating(stars) {
+      currentRating = stars;
+      document.querySelectorAll('#star-rating i').forEach((icon, index) => {
+        if (index < stars) {
+          icon.classList.remove('text-slate-300');
+          icon.classList.add('text-ambertea-400');
+        } else {
+          icon.classList.remove('text-ambertea-400');
+          icon.classList.add('text-slate-300');
+        }
+      });
+    }
+
+    function resetTastingForm() {
+      document.getElementById('tasting-form').reset();
+      document.getElementById('val-sweetness').textContent = '3/5';
+      document.getElementById('val-astringency').textContent = '2/5';
+      document.getElementById('val-body').textContent = '4/5';
+      document.getElementById('val-finish').textContent = '4/5';
+      setRating(5);
+      selectedAromaTags = [];
+      initAromaTags();
+      applyTeaSelection(currentSelectedTea);
+    }
+
+    function getFormData() {
+      return {
+        id: 'note_' + Date.now(),
+        timestamp: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        teaName: document.getElementById('note-tea-name').value || currentSelectedTea.name,
+        category: document.getElementById('note-tea-category').value || currentSelectedTea.category,
+        steepTime: document.getElementById('note-steep-time').value || currentSelectedTea.timeDisplay,
+        colorHex: selectedColorHex,
+        colorDesc: document.getElementById('note-color-desc').value || 'Rich Infusion',
+        aromaTags: selectedAromaTags.join(', ') || 'Classic Tea Aroma',
+        aromaDesc: document.getElementById('note-smell-desc').value || 'Pleasant seasonal bouquet',
+        sweetness: document.getElementById('slider-sweetness').value,
+        astringency: document.getElementById('slider-astringency').value,
+        body: document.getElementById('slider-body').value,
+        finish: document.getElementById('slider-finish').value,
+        tasteDesc: document.getElementById('note-taste-desc').value || 'Smooth and comforting cup.',
+        rating: currentRating,
+        repurchase: document.getElementById('note-repurchase').value
+      };
+    }
+
+    function saveNoteLocally() {
+      const note = getFormData();
+      const existing = JSON.parse(localStorage.getItem('tastea_notes') || '[]');
+      existing.unshift(note);
+      localStorage.setItem('tastea_notes', JSON.stringify(existing));
+
+      renderHistoryLog();
+      showToast('Saved to your Tea Journal!', 'fa-bookmark');
+      switchTab('history');
+    }
+
+    // =========================================================
+    // EXPORT & IMPORT
+    // =========================================================
+    function exportNoteToCSV() {
+      const note = getFormData();
+      downloadCSV([note], `TasTea_Note_${note.teaName.replace(/[^a-z0-9]/gi, '_')}.csv`);
+    }
+
+    function exportAllCSV() {
+      const existing = JSON.parse(localStorage.getItem('tastea_notes') || '[]');
+      if (existing.length === 0) {
+        showToast('No saved notes to export yet!', 'fa-triangle-exclamation');
+        return;
+      }
+      downloadCSV(existing, `TasTea_Journal_${new Date().toISOString().slice(0, 10)}.csv`);
+    }
+
+    function downloadCSV(notesArray, filename) {
+      const headers = [
+        'Date Logged', 'Tea Name', 'Category', 'Steep Settings',
+        'Color Description', 'Aroma Tags', 'Aroma Notes',
+        'Sweetness (1-5)', 'Astringency (1-5)', 'Body (1-5)', 'Finish (1-5)',
+        'Taste & Flavor Notes', 'Rating (Stars)', 'Repurchase Intent'
+      ];
+
+      const rows = notesArray.map(n => [
+        `"${n.timestamp}"`,
+        `"${(n.teaName || '').replace(/"/g, '""')}"`,
+        `"${(n.category || '').replace(/"/g, '""')}"`,
+        `"${(n.steepTime || '').replace(/"/g, '""')}"`,
+        `"${(n.colorDesc || '').replace(/"/g, '""')}"`,
+        `"${(n.aromaTags || '').replace(/"/g, '""')}"`,
+        `"${(n.aromaDesc || '').replace(/"/g, '""')}"`,
+        n.sweetness,
+        n.astringency,
+        n.body,
+        n.finish,
+        `"${(n.tasteDesc || '').replace(/"/g, '""')}"`,
+        n.rating,
+        `"${(n.repurchase || '').replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('CSV exported for Google Sheets!', 'fa-file-csv');
+    }
+
+    function exportSingleJSON() {
+      const note = getFormData();
+      downloadJSON([note], `TasTea_Note_${note.teaName.replace(/[^a-z0-9]/gi, '_')}.json`);
+    }
+
+    function exportAllJSON() {
+      const existing = JSON.parse(localStorage.getItem('tastea_notes') || '[]');
+      if (existing.length === 0) {
+        showToast('No saved notes to backup yet!', 'fa-triangle-exclamation');
+        return;
+      }
+      downloadJSON(existing, `TasTea_Backup_${new Date().toISOString().slice(0, 10)}.json`);
+    }
+
+    function downloadJSON(data, filename) {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data, null, 2));
+      const link = document.createElement('a');
+      link.setAttribute('href', dataStr);
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('JSON backup downloaded!', 'fa-file-code');
+    }
+
+    function triggerImportJSON() {
+      document.getElementById('import-json-file').click();
+    }
+
+    function handleFileImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const importedData = JSON.parse(e.target.result);
+          const notesToImport = Array.isArray(importedData) ? importedData : [importedData];
+          const existing = JSON.parse(localStorage.getItem('tastea_notes') || '[]');
+          let countAdded = 0;
+
+          notesToImport.forEach(item => {
+            if (item && (item.teaName || item.tasteDesc)) {
+              const newItem = { ...item };
+              newItem.id = 'imported_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+              newItem.timestamp = newItem.timestamp || new Date().toLocaleDateString();
+              existing.unshift(newItem);
+              countAdded++;
+            }
+          });
+
+          localStorage.setItem('tastea_notes', JSON.stringify(existing));
+          renderHistoryLog();
+          showToast(`Imported ${countAdded} tasting note(s)!`, 'fa-circle-check');
+        } catch (err) {
+          showToast('Invalid JSON file format.', 'fa-triangle-exclamation');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================
+    // SAVED LOG RENDERING
+    // =========================================================
+    function renderHistoryLog() {
+      const existing = JSON.parse(localStorage.getItem('tastea_notes') || '[]');
+      const container = document.getElementById('history-container');
+      document.getElementById('history-badge').textContent = existing.length;
+      document.getElementById('log-count-pill').textContent = `${existing.length} ${existing.length === 1 ? 'Note' : 'Notes'}`;
+
+      if (existing.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+            <i class="fa-solid fa-mug-hot text-3xl text-slate-300 mb-2"></i>
+            <p class="text-sm font-bold text-slate-700">No Tasting Notes Yet</p>
+            <p class="text-xs text-slate-500 mt-1">Steep one of your 12 Days of Christmas teas and tap "Tasting Notes" to log your thoughts!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = existing.map(item => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full border border-white shadow-sm shrink-0" style="background-color: ${item.colorHex || '#f97316'};"></span>
+              <div>
+                <h3 class="font-serif font-bold text-slate-900 text-sm leading-tight">${item.teaName}</h3>
+                <span class="text-[10px] font-bold text-matcha-800 bg-matcha-100 px-2 py-0.5 rounded-full inline-block mt-0.5">${item.category}</span>
+              </div>
+            </div>
+            <div class="text-ambertea-600 bg-ambertea-100 px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shrink-0">
+              <i class="fa-solid fa-star text-[10px]"></i> ${item.rating}/5
+            </div>
+          </div>
+
+          <div class="space-y-1 text-xs text-slate-600 pt-1">
+            <p><strong class="text-slate-800">Color:</strong> ${item.colorDesc}</p>
+            <p><strong class="text-slate-800">Aroma:</strong> ${item.aromaDesc} <span class="text-matcha-700 font-medium">(${item.aromaTags})</span></p>
+            <p><strong class="text-slate-800">Taste:</strong> ${item.tasteDesc}</p>
+            ${item.repurchase ? `<p><strong class="text-slate-800">Verdict:</strong> ${item.repurchase}</p>` : ''}
+          </div>
+
+          <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span>${item.timestamp}</span>
+            <button type="button" onclick="deleteHistoryItem('${item.id}')" class="text-rose-600 font-semibold px-2 py-1 rounded hover:bg-rose-50">
+              <i class="fa-solid fa-trash mr-0.5"></i> Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteHistoryItem(id) {
+      let existing = JSON.parse(localStorage.getItem('tastea_notes') || '[]');
+      existing = existing.filter(item => item.id !== id);
+      localStorage.setItem('tastea_notes', JSON.stringify(existing));
+      renderHistoryLog();
+      showToast('Note deleted.', 'fa-trash');
+    }
+
+    // =========================================================
+    // BOTTOM NAVIGATION TAB SWITCHER
+    // =========================================================
+    function switchTab(tabName) {
+      const views = {
+        brew: document.getElementById('view-brew'),
+        notes: document.getElementById('view-notes'),
+        history: document.getElementById('view-history')
+      };
+      const btns = {
+        brew: document.getElementById('nav-brew-btn'),
+        notes: document.getElementById('nav-notes-btn'),
+        history: document.getElementById('nav-history-btn')
+      };
+
+      Object.keys(views).forEach(key => {
+        views[key].classList.add('hidden');
+        btns[key].className = 'min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-800 font-semibold transition-all relative';
+      });
+
+      views[tabName].classList.remove('hidden');
+      btns[tabName].className = 'min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-matcha-700 bg-matcha-50 font-bold transition-all relative';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message, iconClass = 'fa-circle-check') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').className = `fa-solid ${iconClass} text-matcha-500 text-sm`;
+
+      toast.classList.remove('-translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('-translate-y-24', 'opacity-0');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
